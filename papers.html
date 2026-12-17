@@ -17,18 +17,21 @@
   .sub{color:var(--ink2);font-size:.85rem;}
   .lead{color:#222;font-size:1.04rem;}
   a{color:var(--accent);word-break:break-word;}
+  .ttl a{color:#5a2fa8;text-decoration:none;}
+  .ttl a:hover{text-decoration:underline;}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;margin:1.1rem 0;box-shadow:0 2px 10px rgba(20,20,40,.05);}
   .paper{border-left:5px solid var(--accent2);}
-  .cite{font-size:.86rem;color:var(--ink2);margin:.1rem 0 .7rem;}
+  .ttl{font-weight:700;margin:.2rem 0;font-size:1.05rem;}
+  .cite{font-size:.86rem;color:var(--ink2);margin:.15rem 0 .7rem;}
   .badge{display:inline-block;font-size:.74rem;font-weight:700;padding:.12rem .6rem;border-radius:999px;margin:0 .3rem .3rem 0;}
-  .b-int{background:#e7f0ff;color:#1763c0;}   /* 干渉 */
-  .b-sca{background:#f0e7ff;color:#7a2fc0;}   /* 散乱 */
-  .b-mat{background:#fff0e0;color:#9a6a12;}   /* 材料/結晶 */
-  .b-real{background:#e7f8ee;color:#1a8a4a;}  /* 実物分析 */
+  .b-int{background:#e7f0ff;color:#1763c0;}.b-sca{background:#f0e7ff;color:#7a2fc0;}
+  .b-mat{background:#fff0e0;color:#9a6a12;}.b-real{background:#e7f8ee;color:#1a8a4a;}
   .note{font-size:.88rem;color:#333;background:#fbf6ea;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:.7rem .95rem;margin:.9rem 0;}
   .key{background:#eef3fd;border-left-color:var(--accent);}
   .warn{background:#fdeeee;border-left-color:#c0392b;}
   .link-sim{background:#eef3fd;border-radius:8px;padding:.5rem .8rem;font-size:.9rem;margin-top:.6rem;}
+  .orig{display:inline-block;background:#5a2fa8;color:#fff;border-radius:999px;padding:.15rem .7rem;font-size:.8rem;text-decoration:none;margin:.2rem .3rem .2rem 0;}
+  .orig:hover{background:#7a4fd0;}
   table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.6rem 0;}
   th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top;}
   th{background:var(--panel2);color:#111;}
@@ -38,6 +41,17 @@
   #fsbar label{font-size:.82rem;color:var(--ink2);}
   #fsbar .fsval{font-size:.82rem;color:#111;font-variant-numeric:tabular-nums;min-width:3.5rem;}
   .seg{background:#fff;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.82rem;cursor:pointer;}
+  /* 図サムネ */
+  .figs{display:flex;flex-wrap:wrap;gap:.7rem;margin:.9rem 0 .3rem;}
+  .fig{width:170px;cursor:zoom-in;}
+  .fig svg{width:100%;height:120px;border:1px solid var(--line);border-radius:10px;background:#141018;display:block;}
+  .fig figcaption{font-size:.74rem;color:var(--ink2);margin-top:.25rem;line-height:1.4;}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:100;padding:1rem;}
+  #lb.on{display:flex;}
+  #lb .box{max-width:860px;width:100%;}
+  #lb svg{width:100%;height:auto;max-height:66vh;background:#141018;border-radius:14px;}
+  #lb .cap{color:#f0f0f0;font-size:.95rem;margin-top:.7rem;text-align:center;}
+  #lb .x{color:#ccc;font-size:.8rem;text-align:center;margin-top:.4rem;}
 </style>
 </head>
 <body>
@@ -50,114 +64,109 @@
 
 <div class="wrap">
 <h1>曜変天目の構造色 ― 関連研究・論文まとめ</h1>
-<p class="sub">英語・中国語・日本語の実在する学術論文を日本語で要約（2026-12 時点で実在確認済み）</p>
+<p class="sub">英語・中国語・日本語の実在する学術論文を日本語で要約（2026-12 時点で実在確認済み）／各論文タイトル・<a class="orig" style="padding:.05rem .55rem">原文</a>はクリックで原典へ</p>
 
 <div class="card">
 <p class="lead">
 曜変天目／建盏（Jian ware）の<strong>虹彩＝構造色</strong>については、実際に国際的な研究があります。
-面白いのは、<strong>本サイトのシミュレーションで扱った2つの仕組み＝「薄膜干渉」と「微粒子の散乱」が、どちらも本物の論文で主役になっている</strong>こと。
-さらに研究では<strong>鉄酸化物のレアな結晶 ε-Fe₂O₃</strong> や、表面の<strong>ガラス薄膜</strong>、<strong>銀（Ag）の微小球</strong>まで見つかっています。以下、主要論文を日本語で要約します。
+面白いのは、<strong>本サイトのシミュレーションで扱った「薄膜干渉」と「微粒子の散乱」が、どちらも本物の論文で主役になっている</strong>こと。
+研究では<strong>レア結晶 ε-Fe₂O₃</strong>、表面の<strong>極薄ガラス膜</strong>、<strong>銀（Ag）の微小球</strong>まで見つかっています。主要論文を日本語で要約し、要点の概念図を添えました。
 </p>
-<p class="link-sim">▶ 仕組みを実際に動かすシミュレーション本体：
-<a href="https://dai-hydrangea.github.io/yohen-tenmoku/">dai-hydrangea.github.io/yohen-tenmoku</a></p>
+<p class="link-sim">▶ 仕組みを動かすシミュレーション本体：<a href="https://dai-hydrangea.github.io/yohen-tenmoku/">dai-hydrangea.github.io/yohen-tenmoku</a></p>
 </div>
 
 <div class="note key">
-<strong>いきなり結論（研究全体の見取り図）：</strong>
-曜変の色は一つの原因ではなく、<strong>①表面に析出した鉄酸化物のナノ結晶（ε-Fe₂O₃・ヘマタイト）</strong> と、
-<strong>②その上にできた極薄のガラス膜による薄膜干渉</strong>、<strong>③ナノ粒子（鉄酸化物や銀の微小球）による散乱・回折</strong> の
-<strong>合わせ技</strong>、というのが現在の有力な描像です。研究者によって「どれが主役か」の強調点は分かれており、まだ決着していません。
+<strong>結論の見取り図：</strong>曜変の色は一つの原因ではなく、<strong>①表面に析出した鉄酸化物のナノ結晶（ε-Fe₂O₃・ヘマタイト）</strong>、
+<strong>②その上の極薄ガラス膜による薄膜干渉</strong>、<strong>③ナノ粒子（鉄酸化物・銀微小球）の散乱・回折</strong> の<strong>合わせ技</strong>というのが有力な描像。研究者ごとに「主役」の強調点が分かれ、まだ決着していません。
+</div>
+<div class="note">
+📌 <strong>図について：</strong>以下のサムネは<strong>各論文の要点を本サイトが描き起こした概念図（オリジナル）</strong>です（原論文の図そのものではありません）。原図は各「原文」リンクからご覧ください。<strong>サムネはタップで拡大</strong>します。
 </div>
 
 <h2>1. ε-Fe₂O₃ の発見 ― 曜変研究の土台</h2>
-
 <div class="card paper">
   <span class="badge b-mat">鉄酸化物の結晶</span><span class="badge b-real">実物分析</span><span class="badge b-int">放射光</span>
-  <p style="font-weight:700;margin:.2rem 0">「過去から学ぶ：古代の黒釉建窯（天目）に見られる希少な ε-Fe₂O₃」<br>
-  <span style="font-weight:400">Learning from the past: Rare ε-Fe₂O₃ in the ancient black-glazed Jian (Tenmoku) wares</span></p>
-  <p class="cite">C. Dejoie, P. Sciau, W. Chen, M. Kunz, N. Tamura, Z. Liu ほか／<strong>Scientific Reports 4, 4941（2014, Nature系）</strong>。中国・フランス・スイス・米国（ローレンス・バークレー国立研究所）の国際共同。</p>
+  <p class="ttl"><a href="https://www.nature.com/articles/srep04941" target="_blank" rel="noopener">過去から学ぶ：古代の黒釉建窯（天目）に見られる希少な ε-Fe₂O₃</a></p>
+  <p class="cite">C. Dejoie, P. Sciau, W. Chen, M. Kunz, N. Tamura, Z. Liu ほか／<strong>Scientific Reports 4, 4941（2014, Nature系）</strong>。中国・仏・スイス・米（ローレンス・バークレー国立研究所）の国際共同。<br>
+  <a class="orig" href="https://www.nature.com/articles/srep04941" target="_blank" rel="noopener">原文(Nature)</a>
+  <a class="orig" href="https://hal.science/hal-01760146" target="_blank" rel="noopener">PDF(HAL)</a>
+  <a class="orig" href="https://als.lbl.gov/rare-iron-oxide-in-ancient-chinese-pottery/" target="_blank" rel="noopener">解説(ALS)</a>
+  <a class="orig" href="https://phys.org/news/2014-05-rare-iron-oxide-ancient-chinese.html" target="_blank" rel="noopener">解説(phys.org)</a></p>
   <p>
   油滴（oil spot）と兔毫（hare's fur）の斑点を、光学・電子顕微鏡、ラマン分光、<strong>放射光マイクロビームX線回折・X線吸収</strong>で分析。
-  その結果、斑点の鉄酸化物は従来言われたヘマタイトやマグネタイトではなく、<strong>準安定なレア結晶 ε-Fe₂O₃</strong> だと判明。
-  とくに<strong>銀色の油滴には高純度の ε-Fe₂O₃</strong>、<strong>褐色の兔毫には ε-Fe₂O₃ とヘマタイトが共存</strong>。
-  約<strong>1300℃</strong>で溶けた鉄分が、冷却中に表面近くで結晶化して斑点をつくる。ε-Fe₂O₃ は高温・低酸素（還元雰囲気の薪窯）という厳しい条件でしか生まれないレア相で、現代でも純粋な合成が難しい（＝磁性材料としても注目）。
+  斑点の鉄酸化物は従来言われたヘマタイト／マグネタイトではなく<strong>準安定レア結晶 ε-Fe₂O₃</strong> だと判明。
+  <strong>銀色の油滴には高純度の ε-Fe₂O₃</strong>、<strong>褐色の兔毫には ε-Fe₂O₃ とヘマタイトが共存</strong>。約<strong>1300℃</strong>で溶けた鉄分が冷却中に表面で結晶化。ε-Fe₂O₃ は高温・低酸素（還元の薪窯）でしか生まれないレア相で、現代でも純粋合成が難しい。
   </p>
-  <p class="link-sim">🔗 本サイト対応：この結晶が「釉に溶け込む粒＝材料」。シミュの<strong>材料選択（ε-Fe₂O₃／ヘマタイト）</strong>はこの発見に基づいています。</p>
+  <div class="figs" id="figs1"></div>
 </div>
 
 <h2>2. 本物の国宝「曜変天目」を分析 ― 藤田美術館碗</h2>
-
 <div class="card paper">
   <span class="badge b-real">国宝・実物</span><span class="badge b-sca">構造色</span><span class="badge b-mat">ヘマタイト</span>
-  <p style="font-weight:700;margin:.2rem 0">「藤田美術館所蔵 国宝・曜変天目茶碗の科学調査 ― 釉の虹彩の呈色機構」<br>
-  <span style="font-weight:400">Scientific investigation of the Yohen Tenmoku tea bowl (Fujita Museum): coloring mechanism of iridescence of glaze</span></p>
-  <p class="cite">阿部善也（東京電機大学）、村串まどか、小林仁（大阪市立東洋陶磁美術館）ほか／<strong>文化財科学（Bunkazai Kagaku）, 2023年8月</strong>。</p>
+  <p class="ttl"><a href="https://www.researchgate.net/publication/373633256" target="_blank" rel="noopener">藤田美術館所蔵 国宝・曜変天目茶碗の科学調査 ― 釉の虹彩の呈色機構</a></p>
+  <p class="cite">阿部善也（東京電機大学）、村串まどか、小林仁（大阪市立東洋陶磁美術館）ほか／<strong>文化財科学, 2023年8月</strong>。<br>
+  <a class="orig" href="https://www.researchgate.net/publication/373633256" target="_blank" rel="noopener">原文(ResearchGate)</a></p>
   <p>
-  現存3碗の国宝のひとつ、<strong>藤田美術館の曜変天目そのもの</strong>を（持ち運び可能な装置などで）非破壊分析した貴重な研究。
-  結論は二段構え：<strong>強く反射する赤い虹彩と油滴の銀色は、ヘマタイト（α-Fe₂O₃）結晶の析出</strong>による。
-  いっぽう<strong>曜変の青い虹彩は「構造色」</strong>で、<strong>モルフォ蝶の青と同じ原理</strong>（微細構造による光の干渉・散乱）だとしています。
-  「色素ではなく構造が青をつくる」という、本サイトの出発点そのものを、実物の国宝で裏づけた形です。
+  現存3碗の国宝のひとつ、<strong>藤田美術館の曜変天目そのもの</strong>を非破壊分析した貴重な研究。結論は二段構え：
+  <strong>強く反射する赤い虹彩と油滴の銀色は、ヘマタイト（α-Fe₂O₃）結晶の析出</strong>による。
+  いっぽう<strong>曜変の青い虹彩は「構造色」</strong>で、<strong>モルフォ蝶の青と同じ原理</strong>（微細構造による干渉・散乱）とする。
+  「色素ではなく構造が青をつくる」という本サイトの出発点を、実物の国宝で裏づけた形です。
   </p>
-  <p class="link-sim">🔗 本サイト対応：青＝構造色（§3〜6の散乱）、赤・銀＝結晶析出。「同じ碗の中に別原理の色が同居」という描像に一致。</p>
+  <div class="figs" id="figs2"></div>
 </div>
 
 <h2>3. 呈色機構を総合的に ― 中国科学院 上海硅酸塩研究所</h2>
-
 <div class="card paper">
   <span class="badge b-int">薄膜干渉</span><span class="badge b-sca">Ag微球 散乱</span><span class="badge b-mat">ガラス膜</span><span class="badge b-real">実物分析</span>
-  <p style="font-weight:700;margin:.2rem 0">『建窯「曜変天目」研究』＋ 関連論文</p>
-  <p class="cite">李偉東（Li Weidong）、方肖鳴 ほか／中国科学院 上海硅酸塩研究所・福建博物院ほか／<strong>上海科学技術出版社, 2023年12月</strong>（世界で初めての曜変の多手法総合研究とされる）。</p>
-  <p>
-  曜変の斑点を<strong>「斑核（中心の銀色）」と「斑暈（周りの虹彩）」</strong>に分けて解析。重要なのは呈色機構の説明で：
-  </p>
+  <p class="ttl"><a href="http://www.shb.cas.cn/kjjz2016/202401/t20240130_6980651.html" target="_blank" rel="noopener">『建窯「曜変天目」研究』＋ 関連論文</a></p>
+  <p class="cite">李偉東（Li Weidong）、方肖鳴 ほか／中国科学院 上海硅酸塩研究所・福建博物院ほか／<strong>上海科学技術出版社, 2023年12月</strong>（世界初の曜変の多手法総合研究）。<br>
+  <a class="orig" href="http://www.shb.cas.cn/kjjz2016/202401/t20240130_6980651.html" target="_blank" rel="noopener">紹介(中科院上海)</a>
+  <a class="orig" href="https://news.sciencenet.cn/htmlpaper/20149117453771834402.shtm" target="_blank" rel="noopener">ε-Fe₂O₃解説(科学网)</a>
+  <a class="orig" href="https://m-news.artron.net/news/20241202/n1087909.html" target="_blank" rel="noopener">彩光現象(artron)</a></p>
+  <p>曜変の斑点を<strong>「斑核（中心の銀色）」と「斑暈（周りの虹彩）」</strong>に分けて解析。呈色機構は：</p>
   <ul>
-    <li><strong>虹彩＝薄膜干渉</strong>：黒釉表面に析出・堆積した<strong>Pb–Al–Si 系の極薄ガラス膜</strong>と光が起こす薄膜干渉。角度依存が強い。</li>
-    <li><strong>銀（Ag）の微小球によるレイリー散乱</strong>も色に寄与。斑核は蒸発→堆積でできた「膜＋微小球」構造。</li>
-    <li>相分離で析出する結晶の<strong>粒径が100nm以下になると、呈色はレイリー散乱</strong>に従う。</li>
-    <li>干渉・回折・レイリー散乱の<strong>複合構造による相乗効果</strong>で色が決まる、という見方。</li>
+    <li><strong>虹彩＝薄膜干渉</strong>：黒釉表面に堆積した<strong>Pb–Al–Si 系の極薄ガラス膜</strong>による干渉（角度依存が強い）。</li>
+    <li><strong>銀（Ag）の微小球のレイリー散乱</strong>も色に寄与。斑核は蒸発→堆積でできた「膜＋微小球」構造。</li>
+    <li>相分離結晶の<strong>粒径が100nm以下だと、呈色はレイリー散乱</strong>に従う。</li>
+    <li>干渉・回折・レイリー散乱の<strong>複合構造による相乗効果</strong>で色が決まる。</li>
   </ul>
-  <p class="note warn" style="margin-top:.6rem">
-  なお李らは、表面ガラス膜による薄膜干渉が<strong>長い埋蔵年月の腐食（風化）過程</strong>とも関係しうる、と指摘しています（＝虹彩の一部は「焼いた直後」でなく「時間が作った」可能性）。ここは研究者間でも議論のある微妙な点です。
-  </p>
-  <p class="link-sim">🔗 本サイト対応：<strong>薄膜干渉（§7）とレイリー/Mie散乱（§3〜6）の両方</strong>、さらに<strong>銀コロイド</strong>まで、この研究の構図とそのまま重なります。</p>
+  <div class="figs" id="figs3"></div>
+  <div class="note warn" style="margin-top:.4rem">李らは、表面ガラス膜の薄膜干渉が<strong>長い埋蔵年月の腐食（風化）過程</strong>とも関係しうると指摘（＝虹彩の一部は「時間が作った」可能性）。研究者間でも議論のある微妙な点です。</div>
+  <p class="link-sim">🔗 本サイト対応：<strong>薄膜干渉（§7）とレイリー/Mie散乱（§3〜6）の両方</strong>、さらに<strong>銀コロイド</strong>まで、この研究の構図と重なります。</p>
 </div>
 
 <h2>4. 補強・再現の研究</h2>
-
 <div class="card paper">
   <span class="badge b-mat">ε-Fe₂O₃</span><span class="badge b-real">微細構造</span>
-  <p style="font-weight:700;margin:.2rem 0">「兔毫建盏中の ε-Fe₂O₃ 結晶：微細構造と組成の研究」<br>
-  <span style="font-weight:400">Micro-structural and compositional study: ε-Fe₂O₃ crystals in the Hare's Fur Jian Ware</span></p>
-  <p class="cite">2021年（ResearchGate 公開）。Dejoie らの発見を、兔毫（ウサギの毛）文様で追試・補強。</p>
-  <p>兔毫の縞の中に ε-Fe₂O₃ 結晶が並ぶ様子を詳しく観察。斑点＝鉄酸化物ナノ結晶の析出、という描像をさらに固めた研究です。</p>
+  <p class="ttl"><a href="https://www.researchgate.net/publication/356825236" target="_blank" rel="noopener">兔毫建盏中の ε-Fe₂O₃ 結晶：微細構造と組成の研究</a></p>
+  <p class="cite">2021年（ResearchGate 公開）。Dejoie らの発見を兔毫文様で追試・補強。<br>
+  <a class="orig" href="https://www.researchgate.net/publication/356825236" target="_blank" rel="noopener">原文(ResearchGate)</a></p>
+  <p>兔毫の縞の中に ε-Fe₂O₃ 結晶が並ぶ様子を詳しく観察。斑点＝鉄酸化物ナノ結晶の析出、という描像をさらに固めた研究。</p>
+  <div class="figs" id="figs4"></div>
 </div>
 
 <div class="card paper">
   <span class="badge b-sca">フォトニック構造</span><span class="badge b-int">赤い虹彩</span><span class="badge b-mat">再現</span>
-  <p style="font-weight:700;margin:.2rem 0">「古代黒釉建盏（曜変天目）の模倣：作製と評価」<br>
-  <span style="font-weight:400">Imitation of ancient black-glazed Jian bowls (Yohen Tenmoku): Fabrication and characterization</span></p>
-  <p class="cite">2016年。現代の窯で曜変風を再現する試み。</p>
-  <p>
-  再現した碗の<strong>強い赤い虹彩は、釉表面に並んだ鉄酸化物の「離散的な配列（フォトニック構造）」</strong>によると説明。
-  これは本サイト§8で触れた<strong>「面内で規則的に並ぶ＝フォトニック結晶／回折」</strong>の仕組みにあたります（粒子間の距離・配列が効くケース）。
-  </p>
+  <p class="ttl"><a href="https://www.researchgate.net/publication/304107758" target="_blank" rel="noopener">古代黒釉建盏（曜変天目）の模倣：作製と評価</a></p>
+  <p class="cite">2016年。現代の窯で曜変風を再現する試み。<br>
+  <a class="orig" href="https://www.researchgate.net/publication/304107758" target="_blank" rel="noopener">原文(ResearchGate)</a></p>
+  <p>再現碗の<strong>強い赤い虹彩は、釉表面に並んだ鉄酸化物の「離散的な配列（フォトニック構造）」</strong>によると説明。本サイト§8の<strong>フォトニック結晶／回折</strong>（粒子の距離・配列が効くケース）にあたります。</p>
+  <div class="figs" id="figs5"></div>
 </div>
 
 <div class="card paper">
   <span class="badge b-sca">相分離・青</span><span class="badge b-sca">レイリー散乱</span>
-  <p style="font-weight:700;margin:.2rem 0">「相分離による天目“青”釉：微細構造と呈色機構」<br>
-  <span style="font-weight:400">Phase-separated Tenmoku "Blue" Glaze: Microstructure and Coloring Mechanism</span></p>
-  <p class="cite">2023年（関連研究）。天目の青が、ガラスの<strong>相分離</strong>でできた微小な液滴構造による散乱で出ることを示す。</p>
-  <p><strong>粒（相分離の液滴）が約100nm以下だとレイリー散乱で青くなる</strong>——曜変の青にも通じる、散乱＝青のメカニズムです。本サイトで「小さい粒ほど青」を体感できるのと同じ理屈。</p>
+  <p class="ttl"><a href="https://www.researchgate.net/publication/371323376" target="_blank" rel="noopener">相分離による天目“青”釉：微細構造と呈色機構</a></p>
+  <p class="cite">2023年（関連研究）。天目の青が、ガラスの<strong>相分離</strong>でできた微小液滴の散乱で出ることを示す。<br>
+  <a class="orig" href="https://www.researchgate.net/publication/371323376" target="_blank" rel="noopener">原文(ResearchGate)</a></p>
+  <p><strong>相分離の液滴が約100nm以下だとレイリー散乱で青くなる</strong>——曜変の青にも通じる「散乱＝青」。本サイトで「小さい粒ほど青」を体感できるのと同じ理屈。</p>
+  <div class="figs" id="figs6"></div>
 </div>
 
 <div class="card">
   <span class="badge b-mat">実作・工房</span>
-  <p style="font-weight:700;margin:.2rem 0">長江惣吉（ながえ そうきち）の再現研究（参考）</p>
-  <p>
-  日本の陶芸家。数十年にわたり曜変天目の<strong>再現</strong>に取り組み、青い発色を鉄酸化物のナノ構造＝<strong>構造色</strong>とみる立場から作品・考察を発表してきました。
-  学術論文というより<strong>実作者側からの構造色アプローチ</strong>として、上記の科学研究と響き合う存在です（※一次文献ではなく工房発の知見として参照）。
-  </p>
+  <p class="ttl">長江惣吉（ながえ そうきち）の再現研究（参考）</p>
+  <p>日本の陶芸家。数十年にわたり曜変天目の<strong>再現</strong>に取り組み、青い発色を鉄酸化物のナノ構造＝<strong>構造色</strong>とみる立場から考察を発表。<strong>実作者側からの構造色アプローチ</strong>として上記の科学研究と響き合います（※一次文献でなく工房発の知見として参照）。</p>
 </div>
 
 <h2>5. 一覧：どの研究が何を主役に置くか</h2>
@@ -173,31 +182,27 @@
 </table>
 
 <div class="note">
-<strong>まとめ：</strong>本サイトのシミュレーションで用意した「薄膜干渉」「Mie/レイリー散乱」「フォトニック/回折」という引き出しは、
-いずれも<strong>実在する曜変研究の主張とちゃんと対応</strong>しています。
-そして実物の国宝分析（藤田美術館碗）が「<strong>青は構造色、赤・銀は結晶</strong>」と結論づけている点は、
-「色素ではなく構造が色をつくる」という最初の問いへの、いちばん確かな答えになっています。
+<strong>まとめ：</strong>本サイトの「薄膜干渉」「Mie/レイリー散乱」「フォトニック/回折」という引き出しは、いずれも<strong>実在する曜変研究の主張と対応</strong>。
+実物の国宝分析（藤田美術館碗）が「<strong>青は構造色、赤・銀は結晶</strong>」と結論づけた点が、「色素ではなく構造が色をつくる」という最初の問いへの、いちばん確かな答えです。
 </div>
-<div class="note warn">
-注記：本ページは公開された論文・記事・研究機関の発表を<strong>日本語で要約</strong>したものです。細かな数値や解釈は原典をご確認ください。要約の正確性には努めていますが、原文の意図と差異が生じる場合があります。
-</div>
+<div class="note warn">注記：本ページは公開された論文・記事・研究機関発表を<strong>日本語で要約</strong>したもの。細かな数値・解釈は原典をご確認ください。図は要点を示す概念図で、原論文の図ではありません。</div>
 
 <h2>出典（実在確認済みリンク）</h2>
 <ol class="src">
-<li>Dejoie, Sciau ほか「Learning from the past: Rare ε-Fe₂O₃ in the ancient black-glazed Jian (Tenmoku) wares」Scientific Reports 4, 4941 (2014)：<a href="https://www.nature.com/articles/srep04941">nature.com/articles/srep04941</a> ／ 解説：<a href="https://als.lbl.gov/rare-iron-oxide-in-ancient-chinese-pottery/">als.lbl.gov</a>, <a href="https://phys.org/news/2014-05-rare-iron-oxide-ancient-chinese.html">phys.org</a></li>
-<li>阿部善也・村串まどか・小林仁ほか「藤田美術館 国宝 曜変天目茶碗の科学調査：釉の虹彩の呈色機構」文化財科学 (2023)：<a href="https://www.researchgate.net/publication/373633256">researchgate.net/publication/373633256</a></li>
-<li>李偉東・方肖鳴ほか『建窯"曜変天目"研究』上海科学技術出版社 (2023)／中国科学院上海分院の紹介：<a href="http://www.shb.cas.cn/kjjz2016/202401/t20240130_6980651.html">shb.cas.cn</a></li>
-<li>宋代建盏の ε-Fe₂O₃ 発見（中国語解説）：<a href="https://news.sciencenet.cn/htmlpaper/20149117453771834402.shtm">news.sciencenet.cn</a></li>
-<li>「Micro-structural and compositional study: ε-Fe₂O₃ crystals in the Hare's Fur Jian Ware」(2021)：<a href="https://www.researchgate.net/publication/356825236">researchgate.net/publication/356825236</a></li>
-<li>「Imitation of ancient black-glazed Jian bowls (Yohen Tenmoku): Fabrication and characterization」(2016)：<a href="https://www.researchgate.net/publication/304107758">researchgate.net/publication/304107758</a></li>
-<li>「Phase-separated Tenmoku "Blue" Glaze: Microstructure and Coloring Mechanism」(2023)：<a href="https://www.researchgate.net/publication/371323376">researchgate.net/publication/371323376</a></li>
-<li>建盏釉面的彩光現象（中国語記事）：<a href="https://m-news.artron.net/news/20241202/n1087909.html">artron.net</a></li>
+<li>Dejoie, Sciau ほか「Rare ε-Fe₂O₃ … Jian (Tenmoku) wares」Scientific Reports 4, 4941 (2014)：<a href="https://www.nature.com/articles/srep04941" target="_blank" rel="noopener">nature.com/articles/srep04941</a></li>
+<li>阿部善也ほか「藤田美術館 国宝 曜変天目茶碗の科学調査」文化財科学 (2023)：<a href="https://www.researchgate.net/publication/373633256" target="_blank" rel="noopener">researchgate.net/publication/373633256</a></li>
+<li>李偉東ほか『建窯"曜変天目"研究』(2023)／中科院上海分院：<a href="http://www.shb.cas.cn/kjjz2016/202401/t20240130_6980651.html" target="_blank" rel="noopener">shb.cas.cn</a></li>
+<li>ε-Fe₂O₃ 中国語解説：<a href="https://news.sciencenet.cn/htmlpaper/20149117453771834402.shtm" target="_blank" rel="noopener">news.sciencenet.cn</a></li>
+<li>ε-Fe₂O₃ in Hare's Fur Jian Ware (2021)：<a href="https://www.researchgate.net/publication/356825236" target="_blank" rel="noopener">researchgate.net/publication/356825236</a></li>
+<li>Imitation of Yohen Tenmoku (2016)：<a href="https://www.researchgate.net/publication/304107758" target="_blank" rel="noopener">researchgate.net/publication/304107758</a></li>
+<li>Phase-separated Tenmoku "Blue" Glaze (2023)：<a href="https://www.researchgate.net/publication/371323376" target="_blank" rel="noopener">researchgate.net/publication/371323376</a></li>
+<li>建盏釉面的彩光現象：<a href="https://m-news.artron.net/news/20241202/n1087909.html" target="_blank" rel="noopener">artron.net</a></li>
 </ol>
 
-<footer>
-<p>曜変天目 構造色 関連研究の日本語まとめ。公開論文・研究機関発表を要約（2026-12 実在確認）。シミュレーション本体：<a href="https://dai-hydrangea.github.io/yohen-tenmoku/">dai-hydrangea.github.io/yohen-tenmoku</a></p>
-</footer>
+<footer><p>曜変天目 構造色 関連研究の日本語まとめ。公開論文・研究機関発表を要約（2026-12 実在確認）。シミュレーション本体：<a href="https://dai-hydrangea.github.io/yohen-tenmoku/">dai-hydrangea.github.io/yohen-tenmoku</a></p></footer>
 </div>
+
+<div id="lb"><div style="max-width:860px;width:100%"><div class="box"></div><div class="x">タップで閉じる</div></div></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -206,6 +211,133 @@ $('fs').addEventListener('input',e=>setFS(+e.target.value));
 $('fsA').addEventListener('click',()=>setFS(Math.max(14,+$('fs').value-1)));
 $('fsB').addEventListener('click',()=>setFS(19));
 $('fsC').addEventListener('click',()=>setFS(Math.min(30,+$('fs').value+1)));
+
+/* ===== 概念図（オリジナルSVG） ===== */
+function hex(cx,cy,r,fill){let p='';for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/6;p+=(cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)+' ';}return `<polygon points="${p}" fill="${fill}" stroke="#0008" stroke-width="0.6"/>`;}
+function fig(svg,cap){return `<figure class="fig"><svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">${svg}</svg><figcaption>${cap}</figcaption></figure>`;}
+const T=(x,y,s,t,anc)=>`<text x="${x}" y="${y}" fill="#dfe3ec" font-size="${s}" text-anchor="${anc||'start'}" font-family="sans-serif">${t}</text>`;
+
+/* 論文1：ε-Fe2O3 */
+const f1a=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   <g stroke="#9a6a3a" stroke-width="2.4" fill="none" opacity=".85">
+     <path d="M22,8 q7,65 2,138"/><path d="M52,6 q9,70 3,140"/><path d="M190,8 q-7,66 -2,138"/><path d="M162,10 q-5,60 -1,134"/></g>
+   <defs><radialGradient id="oil1"><stop offset="0" stop-color="#eef1f6"/><stop offset=".6" stop-color="#9aa0ad"/><stop offset="1" stop-color="#3a3340"/></radialGradient></defs>
+   <circle cx="92" cy="54" r="17" fill="url(#oil1)"/><circle cx="138" cy="96" r="13" fill="url(#oil1)"/><circle cx="74" cy="112" r="9" fill="url(#oil1)"/>
+   ${T(110,22,11,'黒釉の表面','middle')}${T(110,142,10,'銀色の油滴（丸）＋褐色の兔毫（縞）','middle')}`,
+  '① 油滴と兔毫 — 鉄が表面で結晶化した2種の斑紋');
+const f1b=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   <line x1="110" y1="26" x2="110" y2="140" stroke="#555" stroke-dasharray="3 3"/>
+   ${T(56,20,11,'油滴','middle')}${T(164,20,11,'兔毫','middle')}
+   ${hex(40,55,9,'#8a6cff')}${hex(66,70,9,'#8a6cff')}${hex(52,92,9,'#8a6cff')}${hex(78,108,9,'#8a6cff')}
+   ${hex(140,55,9,'#8a6cff')}${hex(170,66,9,'#c0392b')}${hex(150,92,9,'#c0392b')}${hex(182,104,9,'#8a6cff')}
+   ${T(56,135,9.5,'高純度 ε-Fe₂O₃','middle')}${T(164,135,9.5,'ε + ヘマタイト','middle')}`,
+  '② 結晶の違い — 油滴は純ε-Fe₂O₃、兔毫はε＋ヘマタイト共存');
+const f1c=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   <path d="M0,40 L220,20 L220,150 L0,150 Z" fill="#241a1e"/>
+   <g stroke="#ff7a3a" stroke-width="2" fill="none" opacity=".8"><path d="M30,38 q10,30 6,70"/><path d="M90,30 q10,34 6,78"/><path d="M150,24 q10,36 6,84"/></g>
+   ${hex(36,112,7,'#8a6cff')}${hex(96,114,7,'#8a6cff')}${hex(156,112,7,'#c0392b')}
+   ${T(110,16,11,'~1300℃ → 冷却','middle')}${T(110,142,9.5,'溶けた鉄が流れ下り、表面で結晶が析出','middle')}`,
+  '③ できかた — 冷却時に溶融鉄が表面へ析出・結晶化');
+
+/* 論文2：藤田（赤銀=ヘマタイト, 青=構造色/モルフォ） */
+const f2a=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   <defs>
+     <radialGradient id="sp2"><stop offset="0" stop-color="#f2f4f8"/><stop offset=".45" stop-color="#b9bec9"/><stop offset="1" stop-color="#2a2630"/></radialGradient>
+     <radialGradient id="ha2"><stop offset=".5" stop-color="#3a66ff00"/><stop offset=".72" stop-color="#2f6cff"/><stop offset=".86" stop-color="#7fd0ff"/><stop offset="1" stop-color="#7fd0ff00"/></radialGradient>
+   </defs>
+   <circle cx="110" cy="75" r="52" fill="url(#ha2)"/>
+   <circle cx="110" cy="75" r="30" fill="none" stroke="#ff5a4d" stroke-width="7" opacity=".8"/>
+   <circle cx="110" cy="75" r="17" fill="url(#sp2)"/>
+   ${T(110,18,10.5,'銀核→赤い環→青い暈','middle')}
+   ${T(110,140,9.5,'赤銀=ヘマタイト結晶／青=構造色','middle')}`,
+  '① 1つの斑点の中 — 中心=銀、赤環=ヘマタイト、外=青い構造色');
+const f2b=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   ${T(110,18,11,'モルフォ蝶と同じ原理','middle')}
+   <g stroke="#cfd3dc" stroke-width="2" fill="none">
+     <path d="M40,70 h120"/><path d="M40,86 h120"/><path d="M40,102 h120"/><path d="M40,118 h120"/></g>
+   <g stroke="#7fd0ff" stroke-width="2"><line x1="70" y1="40" x2="86" y2="68"/><line x1="86" y1="68" x2="70" y2="40"/>
+     <line x1="150" y1="40" x2="134" y2="68"/></g>
+   <polygon points="78,36 72,46 84,46" fill="#ffd45a"/>
+   <g fill="#7fd0ff"><polygon points="70,40 64,32 60,40"/><polygon points="150,40 156,32 160,40"/></g>
+   ${T(110,138,9.5,'積み重なった微細構造が青だけ返す','middle')}`,
+  '② 構造色の原理 — 層状の微細構造が青い光を干渉で返す');
+
+/* 論文3：斑核斑暈 / 薄膜干渉 / Ag微球散乱 */
+const f3a=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   <defs><radialGradient id="core3"><stop offset="0" stop-color="#eef1f6"/><stop offset=".6" stop-color="#9aa0ad"/><stop offset="1" stop-color="#2a2630"/></radialGradient>
+   <radialGradient id="ring3"><stop offset=".55" stop-color="#6a5a0000"/><stop offset=".7" stop-color="#8fd0ff"/><stop offset=".82" stop-color="#c08cff"/><stop offset=".95" stop-color="#ffb36a"/><stop offset="1" stop-color="#0000"/></radialGradient></defs>
+   <circle cx="110" cy="78" r="56" fill="url(#ring3)"/>
+   <circle cx="110" cy="78" r="22" fill="url(#core3)"/>
+   ${T(110,18,11,'斑核（銀）と斑暈（虹彩）','middle')}
+   ${T(60,78,9,'斑核','middle')}${T(176,40,9,'斑暈','middle')}`,
+  '① 斑核＝中心の銀、斑暈＝周りの虹彩。分けて解析');
+const f3b=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   <rect x="0" y="86" width="220" height="64" fill="#1b1420"/>
+   <rect x="0" y="70" width="220" height="16" fill="#6fd3ff" opacity=".45"/>
+   <line x1="0" y1="70" x2="220" y2="70" stroke="#9fe0ff" stroke-width="1"/><line x1="0" y1="86" x2="220" y2="86" stroke="#888" stroke-width="1"/>
+   <g stroke="#ffd45a" stroke-width="2"><line x1="60" y1="20" x2="104" y2="70"/></g>
+   <g stroke="#8fd0ff" stroke-width="2.4"><line x1="104" y1="70" x2="150" y2="22"/><line x1="120" y1="86" x2="164" y2="30"/></g>
+   ${T(110,64,8.5,'Pb-Al-Si 極薄ガラス膜','middle')}${T(110,110,9,'黒釉','middle')}
+   ${T(110,142,9.5,'膜の表裏の反射が干渉＝虹彩','middle')}`,
+  '② 薄膜干渉 — 表面のガラス膜で反射が干渉し色づく');
+const f3c=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   <circle cx="110" cy="80" r="13" fill="#d8dbe2" stroke="#fff" stroke-width="1"/>
+   <g stroke="#ffd45a" stroke-width="2"><line x1="20" y1="80" x2="97" y2="80"/></g>
+   <g stroke="#8fd0ff" stroke-width="2" opacity=".9">
+     <line x1="110" y1="80" x2="170" y2="36"/><line x1="110" y1="80" x2="180" y2="70"/><line x1="110" y1="80" x2="168" y2="118"/><line x1="110" y1="80" x2="110" y2="18"/><line x1="110" y1="80" x2="60" y2="30"/></g>
+   ${T(110,16,10.5,'銀(Ag)の微小球','middle')}${T(110,142,9.5,'短波長(青)を四方へレイリー散乱','middle')}`,
+  '③ 銀微小球の散乱 — Agナノ球が青を散らして色に寄与');
+
+/* 論文4：兔毫のε結晶整列 */
+const f4=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   <path d="M40,10 q8,70 3,132" stroke="#9a6a3a" stroke-width="18" fill="none" opacity=".5"/>
+   <g>${[0,1,2,3,4,5].map(i=>hex(42-i*0.3,24+i*20,7,'#8a6cff')).join('')}</g>
+   ${T(140,70,10.5,'兔毫の縞に沿って','start')}${T(140,90,10.5,'ε-Fe₂O₃ が整列','start')}
+   ${T(110,142,9.5,'縞＝鉄酸化物ナノ結晶の列','middle')}`,
+  '兔毫のε-Fe₂O₃ — 縞に沿って結晶が並ぶのを確認');
+
+/* 論文5：フォトニック配列（回折）で赤 */
+const f5=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   <g fill="#c0392b">${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${28+i*22}" cy="95" r="4.5"/>`).join('')}</g>
+   <line x1="40" y1="30" x2="110" y2="95" stroke="#ffd45a" stroke-width="2"/>
+   <g stroke-width="2" fill="none"><line x1="110" y1="95" x2="150" y2="30" stroke="#ff5a4d"/><line x1="110" y1="95" x2="178" y2="40" stroke="#ff9a4d"/><line x1="110" y1="95" x2="120" y2="24" stroke="#ff3a3a"/></g>
+   ${T(110,118,9,'規則的に並んだ鉄酸化物','middle')}${T(110,140,9.5,'＝回折格子 → 強い赤の虹彩','middle')}`,
+  '再現研究 — 鉄酸化物の規則配列（回折格子）で赤い虹彩');
+
+/* 論文6：相分離の青 */
+const f6=fig(
+  `<rect width="220" height="150" fill="#141018"/>
+   <rect x="20" y="30" width="180" height="90" rx="8" fill="#17202e"/>
+   <g fill="#2a3a55">${Array.from({length:22}).map((_,i)=>`<circle cx="${34+(i%7)*25+((i/7|0)%2)*8}" cy="${46+((i/7)|0)*22}" r="3"/>`).join('')}</g>
+   <line x1="4" y1="75" x2="24" y2="75" stroke="#ffd45a" stroke-width="2"/>
+   <g stroke="#8fd0ff" stroke-width="2"><line x1="110" y1="75" x2="150" y2="40"/><line x1="110" y1="75" x2="150" y2="110"/><line x1="110" y1="75" x2="160" y2="75"/></g>
+   ${T(110,20,10.5,'相分離の微小液滴（<100nm）','middle')}${T(110,140,9.5,'レイリー散乱で青くなる','middle')}`,
+  '相分離の青 — <100nmの液滴がレイリー散乱で青を生む');
+
+$('figs1').innerHTML=f1a+f1b+f1c;
+$('figs2').innerHTML=f2a+f2b;
+$('figs3').innerHTML=f3a+f3b+f3c;
+$('figs4').innerHTML=f4;
+$('figs5').innerHTML=f5;
+$('figs6').innerHTML=f6;
+
+/* ライトボックス（タップ拡大） */
+const lb=$('lb'),box=lb.querySelector('.box');
+document.querySelectorAll('.fig').forEach(f=>f.addEventListener('click',()=>{
+  box.innerHTML=f.querySelector('svg').outerHTML+'<div class="cap">'+f.querySelector('figcaption').textContent+'</div>';
+  lb.classList.add('on');
+}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
 </script>
 </body>
 </html>
